@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+     <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Kitaplardan İstanbul - Tarihi Yalı</title>
+
+        <link rel="stylesheet" href="style.css">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+     </head>
+     <body>
+        <header class="ust-nav">
+            <div class="logo">📖 Kitaplardan İstanbul</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="aktif">Yalı Girişi</a></li>
+                    <li><a href="oda.html">Kitaplık Odası</a>  </li>
+                    
+
+                </ul>
+            </nav>
+        </header>
+        <main class="sahne-kapsayici">
+            <div class="oyun-sahnesi">
+                <img src="images/yali-giris.jpg" alt="Boğaziçi'nde tarihi ahşap yalı" class="sahne-gorsel">
+                <a href="oda.html" class="etkilesim-alani kapi-alani" title="İçeri Gir">
+                    <span class="etiket">Kapıyı aç ve İçeri Gir</span>
+                </a>
+
+                <button type="button" class="etkilesim-alani zil-alani" onclick="ziliCal()" title="Zili Çal">
+                    <span class="etiket">Zili Çal</span>
+                </button>
+
+                <button type="button" class="etkilesim-alani posta-alani" onclick="formuAcKapat()" title="Posta Kutusu">
+                    <span class="etiket">Posta Kutusu</span>
+                </button>
+                <div class="mektup-formu-wrapper" id="mektupFormu">
+                    <div class="mektup-kagit">
+                        <button type="button" class="kapat-btn" onclick="formuAcKapat()">X</button>
+    
+                <h3>Ziyaretçi Mektubu</h3>
+                <p class="form-aciklama">Yalıya girmeden önce posta kutusuna bir not bırakmak ister misin?</p>
+
+                <form onsubmit="formuGonder(event)">
+                    <div class="form-grup">
+                        <label for="adsoyad">Ad Soyad:</label>
+                        <input type="text" id="adsoyad" required placeholder="Adınız Soyadınız">
+
+                    </div>
+                    <div class="form-grup">
+                        <label for="eposta">E-posta:</label>
+                        <input type="email" id="eposta" required placeholder="ornek@gmail.com"></div>
+                    
+                    <div class="form-grup">
+                        <label for="sonkitap">En Son Okuduğun Kitap:</label>
+                        <input type="text" id="sonkitap" required placeholder="Örn:Mai ve Siyah">
+
+                    </div>
+                    <div class="form-grup">
+                        <label for="sonmekan">İstanbul'da En Son Gezdiğin Yer:</label>
+                        <input type="text" id="sonmekan" required placeholder="Örn:Kuzguncuk">
+                    </div>
+                    <button type="submit" class="gonder-btn">Posta Kutusuna Bırak</button>
+                </form>
+
+            </div>
+        </div>
+    
+    </div>
+</main>
+
+<script>
+    const formKutusu= document.getElementById('mektupFormu');
+    
+    window.addEventListener('load', () => { 
+        setTimeout(() => {
+            formKutusu.classList.add('acik');
+        }, 1000);
+    });
+
+    function formuAcKapat(){
+        formKutusu.classList.toggle('acik');
+    }
+
+    function formuGonder(event){
+        event.preventDefault();
+        formKutusu.classList.remove('acik');
+        setTimeout(() => {
+            alert("Mektubun posta kutusuna bırakıldı! Şimdi zile basıp kitaplık odasına girebilirsin.");
+        },400);
+    }
+
+    function ziliCal() {
+        const zil=document.querySelector('.zil-alani');
+        zil.classList.add('caliyor');
+        setTimeout(() => {
+            zil.classList.remove('caliyor');
+            alert("Ding-Dong! İçeriden kitap sayfalarının sesi geliyor... Kapıya tıklayıp girebilirsin.");
+        }, 500)
+    }
+</script>
+</body>
+</html>
+            
